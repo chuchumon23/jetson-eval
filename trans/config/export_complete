@@ -1,0 +1,35 @@
+status: complete
+completed_at: 2026-10-26T12:16:54+09:00
+last_validated_at: 2026-10-26T14:22:53+09:00
+platform: Jetson AGX Orin 64GB / JetPack 6.2.2 / L4T 36.5.0 / aarch64
+stages: [A, B, C, D, E, F, G, H]
+protected_inputs_modified: false
+validation:
+  shell_syntax: pass
+  python_compile: pass
+  pip_check: pass
+  non_gui_smoke: pass
+  x11_rviz_smoke: pass
+  full_point_playback_119: 9.69 FPS / 141613 points / 0 skipped
+  full_point_playback_125: 9.54 FPS / 143177 points / 0 skipped
+  full_evaluation_119: pass
+  full_evaluation_125: pass
+integrity:
+  initial_payload_manifest: 28595/28595 pass
+  final_protected_payload: 28593/28593 pass
+  final_manifest_document_exceptions:
+    - datasets/README.md
+    - datasets/manifests/SOURCE_PATHS.md
+  exception_reason: documentation updated by the separate long-road-DB transfer; manifest not rewritten
+  long_road_db_sha256sums: 8/8 pass
+results:
+  dataset_119_map: 98.23917209740385
+  dataset_119_model_fps: 16.985863085665613
+  dataset_119_end_to_end_fps: 12.399357416104847
+  dataset_125_map: 95.34853206184768
+  dataset_125_model_fps: 17.179034266648245
+  dataset_125_end_to_end_fps: 12.840664547231396
+artifacts_sha256:
+  final_report: ace69e87efec650d053f947482e4677194e044bb87a5cc33131e8d160b9279ca
+  evaluation_119: 862f6063968ffc9ad9a2f2b7addbb2a2e10e946e2a2a25b43adca06c45c14a51
+  evaluation_125: bf2807568fc07d0c87382d8e81d55fe47f318b7fee58f0f15759443642125965

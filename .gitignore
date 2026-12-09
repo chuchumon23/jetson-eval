@@ -1,0 +1,43 @@
+# Keep recordings, labels, model weights and generated output on the Jetson SSD.
+/datasets/
+/results/
+/read_me/
+/trans/.deps/
+/trans/reference/
+/trans/src/cumm/
+/trans/src/spconv/
+/trans/src/ros2_ws/
+
+# Python and native build products.
+.venv*/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.o
+*.so
+*.so.*
+*.a
+
+# Local configuration, credentials and raw payloads.
+.env
+.env.*
+runtime.env
+*.pem
+*.key
+*.mcap
+*.db3
+*.bag
+*.npy
+*.npz
+*.pcd
+*.pkl
+*.pth
+*.pt
+*.onnx
+*.engine
+*.whl
+*.deb
+*.log
