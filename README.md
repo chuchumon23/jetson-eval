@@ -14,6 +14,8 @@ FMCW all-in-one 라이다 칩 모빌리티 적용 과제의 Jetson 시험평가 
 
 ## Jetson에서 실행
 
+공인 평가에 사용하는 전체 명령과 재생 프레임 수는 [2차년도 공인 평가 실행 안내](trans/docs/YEAR_2_EVALUATION_COMMANDS.md)에 있다.
+
 아래 명령은 시험에 사용한 Jetson에서 실행한다. 원본 DB, 데이터셋과 모델은 Jetson SSD의 `/mnt/ssd/jetson_eval/datasets`에, 원시 측정 결과는 `/mnt/ssd/jetson_eval/results`에 보관한다.
 
 ```bash
