@@ -1,0 +1,56 @@
+schema_version: 1
+data_root_on_jetson: /mnt/ssd/jetson_eval/datasets
+datasets:
+  road_db:
+    path: road_db/aeva_dataset_20261015_164017
+    format: rosbag2_mcap
+    pointcloud_topic: /aeva/point_cloud_raw
+    display_camera: false
+    purpose: short_smoke_test
+    lidar_frames: 1043
+  road_db_afternoon:
+    path: road_db/aeva_dataset_20260811_afternoon_lidar_only
+    format: rosbag2_mcap
+    pointcloud_topic: /aeva/point_cloud_raw
+    display_camera: false
+    purpose: long_duration_script_1_evaluation
+    lidar_frames: 27273
+    duration_seconds: 2727.232203114
+    camera_topics_removed: true
+  "119":
+    condition: vehicle_stationary
+    data_path: object_detection/119_static
+    model_path: models/119_static/checkpoint_epoch_30.pth
+    baseline_path: baselines/119_static
+    classes: [Car, Pedestrian, Sign]
+    split_counts:
+      train: 2021
+      validation: 691
+      test: 691
+      excluded_occluded: 144
+    selected_epoch: 30
+    baseline_map_iou_050: 98.23917209740385
+    evaluation_iou: 0.73
+    accuracy_target_percent: 80.0
+  "125":
+    condition: vehicle_moving
+    data_path: object_detection/125_moving
+    model_path: models/125_moving/checkpoint_epoch_25.pth
+    baseline_path: baselines/125_moving
+    classes: [Car, Pedestrian, Sign]
+    split_counts:
+      train: 2146
+      validation: 716
+      test: 717
+      excluded_occluded: 3
+    selected_epoch: 25
+    baseline_map_iou_050: 95.34853206184768
+    evaluation_iou: 0.68
+    accuracy_target_percent: 70.0
+evaluation:
+  metric: yaw-oriented 3D AP_R40 macro mAP
+  primary_iou_by_dataset:
+    "119": 0.73
+    "125": 0.68
+  fps_target: 4.0
+  gpu_limit_description: official dense FP16 or FP32 theoretical performance <= 100 TFLOPS
